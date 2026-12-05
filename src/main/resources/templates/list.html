@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title th:text="top"></title>
+	<link rel="stylesheet" type="text/css" th:href="@{/style.css}">
+</head>
+<body>
+	<div th:text="list" class="title"></div>
+	<form th:action="@{/search}" method="GET">
+<!--	<p>タイトル検索<input type="text" name="keyword">-->
+		<!--↓2026/10/25 検索欄の初期値追加 -->
+<!--	<p>タイトル検索<input type="text" th:field="${keyword}">-->
+		<!-- ↑これではうまくいかず -->
+		<p>タイトル検索<input type="text" name="keyword" th:value="${keyword}">
+		<!-- ↑これでうまくいった -->
+		<input type="submit" value="検索" class="submit-button">
+		</p>
+	</form>
+	
+	<!-- レコード取得件数が0件のときは、テーブルごと表示しない -->
+	<table th:if="${list.size() > 0}" border="1" class="list-table">
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>日付</th>
+				<th>タイトル</th>
+				<th>詳細</th>
+				<th>更新</th>
+				<th>削除</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="e:${list}">
+				<td th:text="${e.id}"></td>
+				<td th:text="${e.date}"></td>
+				<td th:text="${e.title}"></td>
+				<td><a th:href="@{/detail/{x}(x=${e.id})}">表示</a></td>
+				<td>
+					<a th:href="@{/update/{x}(x=${e.id})}">更新</a>
+					<a th:href="@{/update2/{x}(x=${e.id})}">更新2</a>
+					<a th:href="@{/update3/{x}(x=${e.id})}">更新3</a>
+				</td>
+				<td><a th:href="@{/delete/{x}(x=${e.id})}">削除</a></td>
+			</tr>
+		</tbody>
+	</table>
+		
+	<hr>
+	<p><a th:href="@{/top}">トップへ戻る</a></p>
+	
+</body>
+</html>

@@ -15,9 +15,17 @@
 <!--		<p th:text="*{'タイプ２:' + type2}"></p>-->
 		<p th:text="*{'メ　　モ:' + memo}"></p>
 		<img th:src="*{'/img/' + filename}" class="img">
-<!--		<img th:src="@{'/img/' + ${form.filename}}" class="img">-->
 <!--		<img th:src="@{/img/catA.png}" style="width: 10%;" />-->
+		<img th:src="@{'/img/' + ${form.filename}}" class="img">
+		<img th:src="@{'/img/' + *{filename}}" class="img">
 		<img th:src="${'/img/' + form.filename}" class="img">
+		<img th:src="@{/img/} + *{filename}" class="img">
+		<img th:src="@{/img/{x}(x=*{filename})}" class="img">
+		<br>
+		<img th:unless="*{filename} == null" th:src="@{'/img/' + *{filename}}" class="img">
+		<div th:if="*{filename} == null">
+			<br>（画像ファイルなし）
+		</div>
 	
 	</div>
 	<a th:href="@{/top}">トップへ戻る</a>

@@ -1,7 +1,10 @@
 package com.example.demo;
 
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -53,6 +56,14 @@ public class DiaryController {
 		return "top";
 	}
 	
+	@GetMapping("/list")
+	public String list(Model model) {
+		List<DiaryEntity> list = repository.findAll();
+		model.addAttribute("list", list);
+		model.addAttribute("keyword", "");	// 2026/10/26 検索欄の初期値追加
+		return "list";
+	}
+	
 	@GetMapping("/write")
 	public String write(Model model) {
 		System.out.println("/write");
@@ -67,16 +78,69 @@ public class DiaryController {
 		return "write";
 	}
 	
+	@GetMapping("/write1")
+	public String write1(Model model) {
+		System.out.println("/write1");
+//		model.addAttribute("form", new DiaryEntity());
+		DiaryEntity entity = new DiaryEntity();
+		model.addAttribute("form", entity);
+		System.out.println(entity);
+		List<String> types = List.of("メモ", "記録", "temp", "要保存");
+		model.addAttribute("types", types);
+		return "write1";
+	}
+	
+	@GetMapping("/write2")
+	public String write2(Model model) {
+		System.out.println("/write2");
+//		model.addAttribute("form", new DiaryEntity());
+		DiaryEntity entity = new DiaryEntity();
+		model.addAttribute("form", entity);
+		System.out.println(entity);
+		List<String> types = List.of("メモ", "記録", "temp", "要保存");
+		model.addAttribute("types", types);
+		return "write2";
+	}
+	
+	
+//	@GetMapping("/write/{no}")
+//	public String write(
+//			@PathVariable Integer no,
+//			Model model) {
+//		System.out.println("/write/{no}");
+//		System.out.println("no=" + no);
+////		model.addAttribute("form", new DiaryEntity());
+//		DiaryEntity entity = new DiaryEntity();
+//		model.addAttribute("form", entity);
+//		System.out.println(entity);
+//		// DiaryEntity(id=null, date=null, title=null, memo=null, category=null, type=null, ids=null, filename=null)
+//		// DBに登録するまでIDはふられない
+//		List<String> types = List.of("メモ", "記録", "temp", "要保存");
+//		model.addAttribute("types", types);
+////		return "write";
+//		return switch (no) {
+//			case 1 -> "write1";
+//			case 2 -> "write2";
+//			case 3 -> "write3";
+//			default -> "write";
+//		};
+//		
+//	}
+	
+	
 	@PostMapping("/insert")
 	@Transactional(readOnly = false)
 	public String insert(
-			@RequestParam("file") MultipartFile file,
+			@RequestParam(required = false) MultipartFile file,
+//			@RequestParam() MultipartFile file,
 			@ModelAttribute("form") @Validated DiaryEntity entity,
 			BindingResult result, 
 			Model model) {
 		System.out.println("/insert");
 		System.out.println(entity);
-		System.out.println(file.getOriginalFilename());
+//		file=null;
+//		System.out.println(file.getOriginalFilename());
+		System.out.println("a");
 		
 		if (result.hasErrors()) {
 			if (entity.getId() == null) { // IDが未設定の場合
@@ -160,6 +224,223 @@ public class DiaryController {
 	}
 	
 	
+	// 2026/11/19
+	// fileは選択必須
+	@PostMapping("/insert1")
+	@Transactional(readOnly = false)
+	public String insert1(
+			@RequestParam() MultipartFile file,
+			@ModelAttribute("form") @Validated DiaryEntity entity,
+			BindingResult result, 
+			Model model) {
+		System.out.println("/insert1");
+		System.out.println(entity);
+		System.out.println(file.getOriginalFilename());
+		System.out.println("a");
+		
+		if (result.hasErrors()) {
+			if (entity.getId() == null) { // IDが未設定の場合
+				return "write";
+			} else { // IDが設定されている場合
+				return "update";
+			}
+		}
+		
+		
+		// 20261023　画像ファイル名にIDを付けるように修正
+		// DBに登録しないとIDが決まらないので、先に登録して、その後に画像をコピーして、ファイル名を登録し直す
+		System.out.println("DB登録前:");
+		System.out.println(entity);			// id=null
+		
+		repository.saveAndFlush(entity);
+		
+		System.out.println("DB登録後:");
+		System.out.println(entity);			// id=・・・ つまり、saveAndFlushの後にentityにidが入っている
+		
+		
+		if (file.isEmpty()) {	// 画像ファイル未選択
+			System.out.println("画像ファイル：未選択");
+		} else {
+			System.out.println("file: " + file.getOriginalFilename());
+		}
+		
+		String filename = file.getOriginalFilename();
+		filename = entity.getId() + "_" + filename;
+		System.out.println(filename);
+		
+		if (!file.isEmpty()) {
+			// 画像コピー
+			// https://spring.pleiades.io/spring-framework/docs/current/javadoc-api/org/springframework/web/multipart/MultipartFile.html
+			// String dstPath = "C:\\pleiades\\workspace\\SBSampleForTest\\src\\main\\resources\\static\\img\\" + file.getOriginalFilename();
+			// 2026/05/25 相対パスでOK
+//			String dstPath = "src\\main\\resources\\static\\img\\" + file.getOriginalFilename();
+//			System.out.println(dstPath);
+//			try (BufferedInputStream bis = new BufferedInputStream(file.getInputStream());
+//					BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(dstPath));) {
+//				for (int b; (b = bis.read()) != -1;) {
+//					bos.write(b);
+//				}
+//			} catch (IOException e) {
+//				e.getStackTrace();
+//			}
+			
+			// 2026/05/25 nioのPath,Paths,Filesを使って画像コピー
+			// https://docs.oracle.com/javase/jp/25/docs/api/java.base/java/nio/file/Files.html
+			try {
+				// Path path = Paths.get("/src/main/resources/static/img/" + file.getOriginalFilename());
+				// Path path = Paths.get("src/main/resources/static/img/" + file.getOriginalFilename());
+				Path path = Paths.get("src/main/resources/static/img/" + filename);
+				Files.copy(file.getInputStream(), path, StandardCopyOption.REPLACE_EXISTING);
+			} catch (IOException e) {
+				e.getStackTrace();
+			}
+			
+			// 20261023修正
+			System.out.println(entity); 	// filename=null
+			// entity.setFilename(file.getOriginalFilename());
+			entity.setFilename(filename);
+			
+			System.out.println(entity); 	// filename=・・・
+		}
+		
+		
+		repository.saveAndFlush(entity);
+		
+		return "redirect:/top";
+	}
+	
+	// 2026/11/19
+	// 画像は選択しなくてもよい
+	// 更新の際、画像を選択しなければ、登録されているものをそのまま使う
+	@PostMapping("/insert2")
+	@Transactional(readOnly = false)
+	public String insert2(
+			@RequestParam(required = false) MultipartFile file,
+			@ModelAttribute("form") @Validated DiaryEntity entity,
+			BindingResult result, 
+			Model model) {
+		System.out.println("/insert2");
+		System.out.println(file);
+		System.out.println(entity);
+//		System.out.println(file.getOriginalFilename());
+		
+		if (result.hasErrors()) {
+			if (entity.getId() == null) { // IDが未設定の場合
+				return "write";
+			} else { // IDが設定されている場合
+				return "update";
+			}
+		}
+		
+		// 2026/11/19 先に画像ファイル名を取得
+		Integer id = entity.getId();
+		if (id != null) {
+			Optional<DiaryEntity> data = repository.findById(id);
+			entity.setFilename(data.get().getFilename());
+		}
+		System.out.println(entity);
+		
+		// 20261023　画像ファイル名にIDを付けるように修正
+		// DBに登録しないとIDが決まらないので、先に登録して、その後に画像をコピーして、ファイル名を登録し直す
+		System.out.println("DB登録前:");
+		System.out.println(entity);			// id=null
+		repository.saveAndFlush(entity);
+		System.out.println("DB登録後:");
+		System.out.println(entity);			// id=・・・ つまり、saveAndFlushの後にentityにidが入っている
+		
+		if (!file.isEmpty()) {
+			// 画像コピー
+			String filename = file.getOriginalFilename();
+			filename = entity.getId() + "_" + filename;
+			System.out.println("file: " + filename);
+			try {
+				Path path = Paths.get("src/main/resources/static/img/" + filename);
+				Files.copy(file.getInputStream(), path, StandardCopyOption.REPLACE_EXISTING);
+			} catch (IOException e) {
+				e.getStackTrace();
+			}
+			
+			entity.setFilename(filename);
+			System.out.println(entity); 	// filename=・・・
+		}
+		
+		repository.saveAndFlush(entity);
+		
+		return "redirect:/top";
+	}
+	
+	// 2026/11/19
+	// 画像が登録されている場合、ファイルを削除のチェックボックス追加
+	@PostMapping("/insert3")
+	@Transactional(readOnly = false)
+	public String insert3(
+			@RequestParam(required = false) Integer flg,
+			@RequestParam(required = false) MultipartFile file,
+			@ModelAttribute("form") @Validated DiaryEntity entity,
+			BindingResult result, 
+			Model model) {
+		System.out.println("/insert3");
+		System.out.println("flg=" + flg);
+		System.out.println(file);
+		System.out.println(entity);
+//			System.out.println(file.getOriginalFilename());
+		
+		if (result.hasErrors()) {
+			if (entity.getId() == null) { // IDが未設定の場合
+				return "write";
+			} else { // IDが設定されている場合
+				return "update";
+			}
+		}
+		
+		// 2026/11/19 先に画像ファイル名を取得
+		Integer id = entity.getId();
+		Optional<DiaryEntity> data = repository.findById(id);
+		entity.setFilename(data.get().getFilename());
+		System.out.println(entity);
+		
+		// 2026/11/19 ファイルを削除にチェックがついている場合は、ファイルを削除
+		if (flg != null && flg == 1) {
+			entity.setFilename(null);
+		}
+		System.out.println(entity);
+		
+		// 20261023　画像ファイル名にIDを付けるように修正
+		// DBに登録しないとIDが決まらないので、先に登録して、その後に画像をコピーして、ファイル名を登録し直す
+		System.out.println("DB登録前:");
+		System.out.println(entity);			// id=null
+		repository.saveAndFlush(entity);
+		System.out.println("DB登録後:");
+		System.out.println(entity);			// id=・・・ つまり、saveAndFlushの後にentityにidが入っている
+		
+//		if (file.isEmpty()) {
+//			System.out.println("empty");
+//		}
+		
+//		if (file != null) {
+//		if (!file.isEmpty()) {
+		if (file != null && !file.isEmpty()) {
+			// 画像コピー
+			String filename = file.getOriginalFilename();
+			filename = entity.getId() + "_" + filename;
+			System.out.println("file: " + filename);
+			try {
+				Path path = Paths.get("src/main/resources/static/img/" + filename);
+				Files.copy(file.getInputStream(), path, StandardCopyOption.REPLACE_EXISTING);
+			} catch (IOException e) {
+				e.getStackTrace();
+			}
+			
+			entity.setFilename(filename);
+			System.out.println(entity); 	// filename=・・・
+		}
+		
+		repository.saveAndFlush(entity);
+		
+		return "redirect:/top";
+	}
+	
+	
 	@GetMapping("/detail/{id}")
 	public String detail(@PathVariable Integer id, Model model) {
 		System.out.println("/detail/{id}");
@@ -176,6 +457,30 @@ public class DiaryController {
 		model.addAttribute("form", data.get());
 		return "update";  
 	}
+	
+	
+	// 2026/11/19
+	@GetMapping("/update2/{id}")
+	public String update2(
+			@PathVariable Integer id, Model model) {
+		System.out.println("/update2/{id}");
+		System.out.println("id=" + id);
+		Optional<DiaryEntity> data = repository.findById(id);
+		model.addAttribute("form", data.get());
+		return "update2";  
+	}
+	
+	// 2026/11/19
+	@GetMapping("/update3/{id}")
+	public String update3(
+			@PathVariable Integer id, Model model) {
+		System.out.println("/update3/{id}");
+		System.out.println("id=" + id);
+		Optional<DiaryEntity> data = repository.findById(id);
+		model.addAttribute("form", data.get());
+		return "update3";  
+	}
+	
 	
 	@GetMapping("/delete/{id}")
 	public String delete(@PathVariable Integer id, Model model) {
@@ -213,9 +518,396 @@ public class DiaryController {
 		List<DiaryEntity> list = repository.findByTitleLike("%" + key + "%");
 		model.addAttribute("list", list);
 		model.addAttribute("keyword", key);	// 2026/10/26 検索欄の初期値追加
-		return "top";
+		return "list";
 	}
 	
+	
+	
+	// ----- パターン２ ----- ----- ----- ----- ----- ----- ----- ----- ----- -----
+	// 2026/11/20
+	
+	@Autowired
+	FoodRepository foodRepository;
+	
+	@GetMapping("/image/list")
+	public String imageList(Model model) {
+		System.out.println("/image/list");
+		List<FoodEntity> list = foodRepository.findAll();
+		model.addAttribute("list", list);
+		return "image/list";
+	}
+	
+	
+	// ファイル名をそのまま登録
+	@GetMapping("/image/write1")
+	public String imageWrite1(Model model) {
+		System.out.println("/image/write1");
+		FoodEntity food = new FoodEntity();
+		model.addAttribute("food", food);
+		System.out.println(food);
+		return "image/write1";
+	}
+	
+	@GetMapping("/image/update1/{id}")
+	public String imageUpdate1(
+			@PathVariable Integer id, Model model) {
+		System.out.println("/image/update1/{id}");
+		System.out.println("id=" + id);
+		Optional<FoodEntity> data = foodRepository.findById(id);
+		model.addAttribute("food", data.get());
+		return "image/update1";
+	}
+	
+	@PostMapping("/image/insert1")
+	@Transactional(readOnly = false)
+	public String imageInsert1(
+			@RequestParam() MultipartFile file,
+			@ModelAttribute @Validated FoodEntity food,
+			BindingResult result, 
+			Model model) {
+		System.out.println("/image/insert1");
+		System.out.println(food);
+		
+		if (result.hasErrors()) {
+			if (food.getId() == null) { // IDが未設定の場合
+				return "image/write1";
+			} else { // IDが設定されている場合
+				return "image/update1";
+			}
+		}
+		
+		if (!file.isEmpty()) {
+			String filename = file.getOriginalFilename();
+			
+			// 画像コピー
+//			String dstPath = "C:\\pleiades\\workspace\\SBSampleForTest\\src\\main\\resources\\static\\img\\" + filename;
+			String dstPath = "src\\main\\resources\\static\\img\\" + filename;
+			System.out.println(dstPath);
+			try (BufferedInputStream bis = new BufferedInputStream(file.getInputStream());
+					BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(dstPath));) {
+				for (int b; (b = bis.read()) != -1;) {
+					bos.write(b);
+				}
+			} catch (IOException e) {
+				e.getStackTrace();
+			}
+			
+//			// 画像コピー nioのPath,Paths,Filesを使って画像コピー
+//			try {
+//				// Path path = Paths.get("/src/main/resources/static/img/" + file.getOriginalFilename());
+//				// Path path = Paths.get("src/main/resources/static/img/" + file.getOriginalFilename());
+//				Path path = Paths.get("src/main/resources/static/img/" + filename);
+//				Files.copy(file.getInputStream(), path, StandardCopyOption.REPLACE_EXISTING);
+//			} catch (IOException e) {
+//				e.getStackTrace();
+//			}
+			
+			food.setFilename(filename);
+		}
+		
+		System.out.println(food); 	// filename=・・・
+		foodRepository.saveAndFlush(food);
+		
+		return "redirect:/image/list";
+	}
+	// 画像コピー
+	// https://spring.pleiades.io/spring-framework/docs/current/javadoc-api/org/springframework/web/multipart/MultipartFile.html
+	// String dstPath = "C:\\pleiades\\workspace\\SBSampleForTest\\src\\main\\resources\\static\\img\\" + file.getOriginalFilename();
+	// 2026/05/25 相対パスでOK
+	// 2026/05/25 nioのPath,Paths,Filesを使って画像コピー
+	// https://docs.oracle.com/javase/jp/25/docs/api/java.base/java/nio/file/Files.html
+	
+	
+	// ファイル名の先頭にIDを追加
+	@GetMapping("/image/write2")
+	public String imageWrite2(Model model) {
+		System.out.println("/image/write2");
+		FoodEntity food = new FoodEntity();
+		model.addAttribute("food", food);
+		System.out.println(food);
+		return "image/write2";
+	}
+	
+	@GetMapping("/image/update2/{id}")
+	public String imageUpdate2(
+			@PathVariable Integer id, Model model) {
+		System.out.println("/image/update2/{id}");
+		System.out.println("id=" + id);
+		Optional<FoodEntity> data = foodRepository.findById(id);
+		model.addAttribute("food", data.get());
+		return "image/update2";
+	}
+	
+	// ID付きファイル名を登録
+	@PostMapping("/image/insert2")
+	@Transactional(readOnly = false)
+	public String imageInsert2(
+			@RequestParam(required = false) MultipartFile file,
+//			@RequestParam() MultipartFile file,
+			@ModelAttribute @Validated FoodEntity food,
+			BindingResult result, 
+			Model model) {
+		System.out.println("/image/insert2");
+		System.out.println(food);
+		
+		if (result.hasErrors()) {
+			if (food.getId() == null) { // IDが未設定の場合
+				return "image/write2";
+			} else { // IDが設定されている場合
+				return "image/update2";
+			}
+		}
+		
+		String filename0 = null;	// 登録済みのファイル名
+		if (food.getId() == null) { // IDが未設定＝登録の場合
+			// DBに登録してIDをセット
+			foodRepository.saveAndFlush(food);
+		} else {					// IDが設定済み＝更新の場合
+			// filenameを取得
+			Optional<FoodEntity> data = foodRepository.findById(food.getId());
+			filename0 = data.get().getFilename();
+			food.setFilename(filename0);
+		}
+		System.out.println(food);
+		
+		if (!file.isEmpty()) {
+			// 既に登録されているファイルがあれば削除
+			if (filename0 != null) {
+				Path deletePath = Paths.get("src/main/resources/static/img/" + filename0);
+				try {
+					Files.deleteIfExists(deletePath);
+				} catch (IOException e) {
+					e.printStackTrace();
+				}
+			}
+			
+			String filename = file.getOriginalFilename();
+			filename = food.getId() + "_" + filename;		// ファイル名の先頭にIDを追加
+			
+			// 画像コピー
+			try {
+				Path path = Paths.get("src/main/resources/static/img/" + filename);
+				Files.copy(file.getInputStream(), path, StandardCopyOption.REPLACE_EXISTING);
+			} catch (IOException e) {
+				e.getStackTrace();
+			}
+			
+			food.setFilename(filename);
+		}
+		
+		System.out.println(food); 	// filename=・・・
+		foodRepository.saveAndFlush(food);
+		
+		return "redirect:/image/list";
+	}
+	
+	
+	// ID名のディレクトリを追加
+	@GetMapping("/image/write3")
+	public String imageWrite3(Model model) {
+		System.out.println("/image/write3");
+		FoodEntity food = new FoodEntity();
+		model.addAttribute("food", food);
+		System.out.println(food);
+		return "image/write3";
+	}
+	
+	@GetMapping("/image/update3/{id}")
+	public String imageUpdate3(
+			@PathVariable Integer id, Model model) {
+		System.out.println("/image/update3/{id}");
+		System.out.println("id=" + id);
+		Optional<FoodEntity> data = foodRepository.findById(id);
+		model.addAttribute("food", data.get());
+		return "image/update3";
+	}
+	
+	// ID付きファイル名を登録
+	@PostMapping("/image/insert3")
+	@Transactional(readOnly = false)
+	public String imageInsert3(
+			@RequestParam(required = false) MultipartFile file,
+//				@RequestParam() MultipartFile file,
+			@ModelAttribute @Validated FoodEntity food,
+			BindingResult result, 
+			Model model) {
+		System.out.println("/image/insert3");
+		System.out.println(food);
+		
+		if (result.hasErrors()) {
+			if (food.getId() == null) { // IDが未設定の場合
+				return "image/write3";
+			} else { // IDが設定されている場合
+				return "image/update3";
+			}
+		}
+		
+		String filename0 = null;	// 登録済みのファイル名
+		if (food.getId() == null) { // IDが未設定＝登録の場合
+			// DBに登録してIDをセット
+			foodRepository.saveAndFlush(food);
+		} else {					// IDが設定済み＝更新の場合
+			// filenameを取得
+			Optional<FoodEntity> data = foodRepository.findById(food.getId());
+			filename0 = data.get().getFilename();
+			food.setFilename(filename0);
+		}
+		System.out.println(food);
+		
+		if (!file.isEmpty()) {
+			// ID名のディレクトリを作成
+			Integer id = food.getId();
+			String filename = file.getOriginalFilename();
+			Path dirPath = Paths.get("src/main/resources/static/img/" + id);
+			if (!Files.exists(dirPath)) {
+				try {
+					Files.createDirectory(dirPath);
+				} catch (IOException e) {
+					e.printStackTrace();
+				}
+			}
+			
+			// 既に登録されているファイルがあれば削除
+			if (filename0 != null) {
+				Path deletePath = Paths.get("src/main/resources/static/img/" + filename0);
+				try {
+					Files.deleteIfExists(deletePath);
+				} catch (IOException e) {
+					e.printStackTrace();
+				}
+			}
+			
+			// 画像コピー
+			try {
+				Path path = Paths.get("src/main/resources/static/img/" + id + "/" + filename);
+				Files.copy(file.getInputStream(), path, StandardCopyOption.REPLACE_EXISTING);
+			} catch (IOException e) {
+				e.getStackTrace();
+			}
+			
+			food.setFilename(id + "/" + filename);
+		}
+		
+		System.out.println(food); 	// filename=・・・
+		foodRepository.saveAndFlush(food);
+		
+		return "redirect:/image/list";
+	}
+	
+	
+	@GetMapping("/image/detail/{id}")
+	public String imageDetail(@PathVariable Integer id, Model model) {
+		System.out.println("/image/detail/{id}");
+		System.out.println("id=" + id);
+		Optional<FoodEntity> data = foodRepository.findById(id);
+		model.addAttribute("food", data.get()); // Optionalから取得
+		return "image/detail";
+	}
+	
+	@GetMapping("/image/delete1/{id}")
+	public String imageDelete1(@PathVariable Integer id, Model model) {
+		System.out.println("/image/delete1/{id}");
+		System.out.println("id=" + id);
+		Optional<FoodEntity> data = foodRepository.findById(id);
+		model.addAttribute("food", data.get());
+		return "image/delete1";  
+	}
+	
+	@PostMapping("/image/remove1")
+	@Transactional(readOnly = false)
+	public String imageRemove1(
+			@ModelAttribute("food") FoodEntity food) {
+		System.out.println("/image/remove1");
+		int id = food.getId();
+		System.out.println("id=" + id);
+		foodRepository.deleteById(id);
+		
+		// ファイル削除
+		System.out.println(food.getFilename());
+		try {
+			Path path = Paths.get("src/main/resources/static/img/" + food.getFilename());
+//			Files.delete(path);
+			Files.deleteIfExists(path);
+		} catch (IOException e) {
+			e.getStackTrace();
+		}
+		
+		return "redirect:/image/list";
+	}
+	
+	@GetMapping("/image/delete2/{id}")
+	public String imageDelete2(@PathVariable Integer id, Model model) {
+		System.out.println("/image/delete2/{id}");
+		System.out.println("id=" + id);
+		Optional<FoodEntity> data = foodRepository.findById(id);
+		model.addAttribute("food", data.get());
+		return "image/delete2";  
+	}
+	
+	@PostMapping("/image/remove2")
+	@Transactional(readOnly = false)
+	public String imageRemove2(
+			@ModelAttribute("food") FoodEntity food) {
+		System.out.println("/image/remove2");
+		int id = food.getId();
+		System.out.println("id=" + id);
+		foodRepository.deleteById(id);
+		
+		// ファイル削除
+		System.out.println(food.getFilename());
+		try {
+			Path path = Paths.get("src/main/resources/static/img/" + food.getFilename());
+//			Files.delete(path);
+			Files.deleteIfExists(path);
+		} catch (IOException e) {
+			e.getStackTrace();
+		}
+		
+		return "redirect:/image/list";
+	}
+	
+	@GetMapping("/image/delete3/{id}")
+	public String imageDelete3(@PathVariable Integer id, Model model) {
+		System.out.println("/image/delete3/{id}");
+		System.out.println("id=" + id);
+		Optional<FoodEntity> data = foodRepository.findById(id);
+		model.addAttribute("food", data.get());
+		return "image/delete3";
+	}
+	
+	@PostMapping("/image/remove3")
+	@Transactional(readOnly = false)
+	public String imageRemove3(
+			@ModelAttribute("food") FoodEntity food) {
+		System.out.println("/image/remove3");
+		int id = food.getId();
+		System.out.println("id=" + id);
+		foodRepository.deleteById(id);
+		
+		// ファイル削除
+		System.out.println(food.getFilename());
+		try {
+			Path path = Paths.get("src/main/resources/static/img/" + food.getFilename());
+//			Files.delete(path);
+			Files.deleteIfExists(path);
+		} catch (IOException e) {
+			e.getStackTrace();
+		}
+		// ディレクトリ削除
+		Path dirPath = Paths.get("src/main/resources/static/img/" + id);
+		System.out.println(dirPath);
+		System.out.println(Files.exists(dirPath));
+		if (Files.exists(dirPath)) {
+			try {
+				boolean deleted = Files.deleteIfExists(dirPath);
+				System.out.println(deleted);
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
+		}
+		
+		return "redirect:/image/list";
+	}
 	
 	
 	// ----- paging ----- ----- ----- ----- ----- ----- ----- ----- ----- -----

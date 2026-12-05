@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title th:text="登録"></title>
+	<link rel="stylesheet" type="text/css" th:href="@{/style.css}">
+</head>
+<body>
+	<div th:text="登録" class="title"></div>
+	<form th:action="@{/image/insert2}" th:object="${food}" enctype="multipart/form-data" method="post">
+		<p>
+			日　　付
+			<input type="text" th:field="*{date}" />
+			<span th:if="${#fields.hasErrors('date')}" th:errors="*{date}" class="err"></span>
+		</p>
+		<p>
+			タイトル
+			<input type="text" th:field="*{title}" />
+			<span th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="err"></span>
+		</p>
+		<p>
+			ジャンル
+			<input type="radio" th:field="*{genre}" value="和食">和食
+			<input type="radio" th:field="*{genre}" value="洋食">洋食
+			<input type="radio" th:field="*{genre}" value="中華">中華
+			<input type="radio" th:field="*{genre}" value="その他">その他
+		</p>
+		<p>
+			メ　　モ
+			<textarea th:field="*{memo}" cols="20" rows="5"></textarea>
+			<span th:if="${#fields.hasErrors('memo')}" th:errors="*{memo}" class="err"></span>
+		</p>
+		<p>
+			画像ファイル
+			<input type="file" name="file" accept="image/*">
+		</p>
+		
+		<input type="submit" value="送信">
+	</form>
+	
+	<hr>
+	<p><a th:href="@{/image/list}">画像トップへ戻る</a></p>
+	<p><a th:href="@{/top}">トップへ戻る</a></p>
+	
+</body>
+</html>

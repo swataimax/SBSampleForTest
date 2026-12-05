@@ -52,7 +52,7 @@
 			<input type="file" name="file" required />
 			<!-- requiredにしているのでファイル選択が必須 -->
 			<br>
-			<img th:src="*{'/img/' + filename}" class="img">
+			<img th:src="@{'/img/' + *{filename}}" class="img">
 		</p>
 		
 		<input type="hidden" th:field="*{id}">

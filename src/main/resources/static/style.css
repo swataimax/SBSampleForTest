@@ -53,3 +53,27 @@ img.img {
 	width: 20em;
 }
 
+
+/* 2026/11/26 list.htmlにhover追加 */
+.submit-button:hover {
+	background-color: yellow;
+	font-weight: bolder;
+}
+
+.list-table thead tr {
+	background-color: lightgray;
+	font-weight: bold;
+}
+.list-table tbody tr:nth-child(even) {
+	background-color: lightcyan;
+}
+.list-table tbody tr:hover {
+	background-color: yellow;
+	font-weight: bolder;	
+}
+
+a:hover {
+	background-color: yellow;
+	font-weight: bolder;
+}
+

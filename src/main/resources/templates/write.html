@@ -52,7 +52,9 @@
 		</p>
 		<p>
 			ファイル
-			<input type="file" name="file" accept="image/*" required />
+<!--			<input type="file" name="file" accept="image/*" required disabled/>-->
+			<input type="file" name="file" accept="image/*" disabled />
+			<input type="file" name="file" accept="image/*" required readonly/>
 			<!-- requiredにしているのでファイル選択が必須 -->
 			<!-- https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Attributes/accept -->
 			<!-- accept 属性は、選択されたファイルの種別を検証するものではありません。 -->

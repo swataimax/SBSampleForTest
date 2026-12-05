@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<link rel="stylesheet" type="text/css" th:href="@{/style.css}">
+</head>
+<body>
+	<h1>詳細</h1>
+	<div th:object="${food}">
+		<p th:text="*{'日　　付:' + date}"></p>
+		<p th:text="'日　　付:' + *{date}"></p>
+		<p th:text="*{'タイトル:' + title}"></p>
+		<p th:text="*{'ジャンル:' + genre}"></p>
+		<p th:text="*{'メ　　モ:' + memo}"></p>
+		<img th:src="*{'/img/' + filename}" class="img">
+		<img th:src="@{'/img/' + ${food.filename}}" class="img">
+		<img th:src="@{'/img/' + *{filename}}" class="img">
+		<img th:src="${'/img/' + food.filename}" class="img">
+		<img th:src="@{/img/} + *{filename}" class="img">
+		<img th:src="@{/img/{x}(x=*{filename})}" class="img">
+		<br>
+		<img th:unless="*{filename} == null" th:src="@{/img/{x}(x=*{filename})}" class="img">
+		<div th:if="*{filename} == null">
+			<br>（画像ファイルなし）
+		</div>
+	
+	</div>
+	
+	<hr>
+	<p><a th:href="@{/image/list}">画像トップへ戻る</a></p>
+	<p><a th:href="@{/top}">トップへ戻る</a></p>
+	
+</body>
+</html>

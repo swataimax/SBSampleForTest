@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title th:text="更新"></title>
+	<link rel="stylesheet" type="text/css" th:href="@{/style.css}" >
+	
+	<script type="text/javascript">
+		function check() {
+			console.log("a");
+			if (document.getElementById("chk").checked) {
+				document.getElementById("file").disabled = true;
+			} else {
+				document.getElementById("file").disabled = false;
+			}
+		}
+	</script>
+	
+</head>
+<body>
+	<div th:text="更新" class="title"></div>
+<!--	<form th:action="@{/insert}" th:object="${form}" method="post">-->
+	<form th:action="@{/insert3}" th:object="${form}" enctype="multipart/form-data" method="post">		
+		<p>
+			日　　付
+			<input type="text" th:field="*{date}" />
+			<span th:if="${#fields.hasErrors('date')}" th:errors="*{date}" class="err"></span>
+		</p>
+		<p>
+			タイトル
+			<input type="text" th:field="*{title}" />
+			<span th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="err"></span>
+
+		</p>
+		<p>
+			メ　　モ
+			<textarea th:field="*{memo}" cols="20" rows="5"></textarea>
+			<span th:if="${#fields.hasErrors('memo')}" th:errors="*{memo}" class="err"></span>
+		</p>
+		<p>
+			カテゴリ
+			<input type="radio" th:field="*{category}" value="個人" />個人
+			<input type="radio" th:field="*{category}" value="仕事" />仕事
+			<input type="radio" th:field="*{category}" value="趣味" />趣味
+			<input type="radio" th:field="*{category}" value="その他" />その他
+		</p>
+		<p>
+			タ イ プ
+			<input type="checkbox" th:field="*{type}" value="メモ" />メモ
+			<input type="checkbox" th:field="*{type}" value="記録" />記録
+			<input type="checkbox" th:field="*{type}" value="temp" />temp
+			<input type="checkbox" th:field="*{type}" value="要保存" />要保存
+		</p>
+		<p>
+			ファイル
+			<input type="file" name="file" id="file" accept="image/*">
+			<br>
+<!--			<img th:src="*{'/img/' + filename}" class="img">-->
+			<img th:unless="*{filename} == null" th:src="@{'/img/' + *{filename}}" class="img">
+			<div th:if="*{filename} == null">
+				<br>（画像ファイルなし）
+			</div>
+			<br>
+			<input type="checkbox" name="flg" value="1" id="chk" onclick="check()">画像ファイルを削除
+		</p>
+		
+		<input type="hidden" th:field="*{id}">
+		<input type="submit" value="送信">
+	</form>
+	
+	<p><a th:href="@{/top}">トップへ戻る</a></p>
+	
+	
+</body>
+</html>

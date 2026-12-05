@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title th:text="top"></title>
+	<link rel="stylesheet" type="text/css" th:href="@{/style.css}">
+</head>
+<body>
+	<div th:text="画像トップ" class="title"></div>
+	
+	<table th:if="${list.size() > 0}" border="1">
+		<tr>
+			<th>ID</th>
+			<th>日付</th>
+			<th>タイトル</th>
+			<th>ファイル</th>
+			<th>詳細</th>
+			<th>更新</th>
+			<th>削除</th>
+		</tr>
+		<tr th:each="e:${list}">
+			<td th:text="${e.id}"></td>
+			<td th:text="${e.date}"></td>
+			<td th:text="${e.title}"></td>
+			<td th:text="${e.filename}"></td>
+			<td><a th:href="@{/image/detail/{x}(x=${e.id})}">表示</a></td>
+			<td>
+				<a th:href="@{/image/update1/{x}(x=${e.id})}">更新</a>
+				<a th:href="@{/image/update2/{x}(x=${e.id})}">更新2</a>
+				<a th:href="@{/image/update3/{x}(x=${e.id})}">更新3</a>
+			</td>
+			<td>
+				<a th:href="@{/image/delete1/{x}(x=${e.id})}">削除1</a>
+				<a th:href="@{/image/delete2/{x}(x=${e.id})}">削除2</a>
+				<a th:href="@{/image/delete3/{x}(x=${e.id})}">削除3</a>
+			</td>
+		</tr>
+	</table>
+	<p><a th:href="@{/image/write1}">登録1</a>（ファイル名そのまま）</p>
+	<p><a th:href="@{/image/write2}">登録2</a>（ファイル名の先頭にIDを追加）</p>
+	<p><a th:href="@{/image/write3}">登録3</a>（ID名のディレクトリを追加）</p>
+	
+	<hr>
+	<p><a th:href="@{/top}">トップへ戻る</a></p>
+	
+</body>
+</html>

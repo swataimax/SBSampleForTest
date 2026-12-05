@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<link rel="stylesheet" type="text/css" th:href="@{/style.css}">
+	<title th:text="削除確認"></title>
+</head>
+<body>
+	<div th:text="削除確認" class="title"></div>
+	<div th:object="${food}">
+		<p>
+			次のデータを削除してよろしいですか？
+		</p>
+		<p th:text="*{'日　　付:' + date}"></p>
+		<p th:text="*{'タイトル:' + title}"></p>
+		<p th:text="*{'メ　　モ:' + memo}"></p>
+		<p>ファイル:
+			<span th:text="*{filename}"></span>
+			<br>
+			<img th:unless="*{filename} == null" th:src="@{/img/{x}(x=*{filename})}" class="img">
+			<div th:if="*{filename} == null">
+				<br>（画像ファイルなし）
+			</div>
+		</p>
+		<form th:action="@{/image/remove3}" method="post">
+			<!-- データのIDをhiddenでコントローラーに送る -->
+			<input type="hidden" th:field="*{id}" />
+			<input type="hidden" th:field="*{filename}" />
+			<input type="submit" value="削除" />
+		</form>
+	</div>
+	<hr>
+	<p><a th:href="@{/image/list}">画像トップへ戻る</a></p>
+	<p><a th:href="@{/top}">トップへ戻る</a></p>
+</body>
+</html>
+

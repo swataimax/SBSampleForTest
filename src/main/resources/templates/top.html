@@ -21,6 +21,7 @@
 	<!-- レコード取得件数が0件のときは、テーブルごと表示しない -->
 	<table th:if="${list.size() > 0}">
 		<tr>
+			<th>ID</th>
 			<th>日付</th>
 			<th>タイトル</th>
 			<th>詳細</th>
@@ -28,14 +29,30 @@
 			<th>削除</th>
 		</tr>
 		<tr th:each="e:${list}">
+			<td th:text="${e.id}"></td>
 			<td th:text="${e.date}"></td>
 			<td th:text="${e.title}"></td>
 			<td><a th:href="@{/detail/{x}(x=${e.id})}">表示</a></td>
-			<td><a th:href="@{/update/{x}(x=${e.id})}">更新</a></td>
+			<td>
+				<a th:href="@{/update/{x}(x=${e.id})}">更新</a>
+				<a th:href="@{/update2/{x}(x=${e.id})}">更新2</a>
+				<a th:href="@{/update3/{x}(x=${e.id})}">更新3</a>
+			</td>
 			<td><a th:href="@{/delete/{x}(x=${e.id})}">削除</a></td>
 		</tr>
 	</table>
+	
 	<p><a th:href="@{/write}">登録</a></p>
+	<p><a th:href="@{/list}">一覧表示</a></p>
+	
+	<!--画像-->
+	<p><a th:href="@{/write1}">登録1</a></p>
+	<p><a th:href="@{/write2}">登録2</a></p>
+	<p><a th:href="@{/write3}">登録3</a></p>
+	
+	
+	<p><a th:href="@{/image/list}">画像トップ</a></p>
+	
 	
 	<!--2026/06/16-->
 	<p><a th:href="@{/paging}">ページング</a></p>
