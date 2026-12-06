@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title th:text="登録"></title>
+	<link rel="stylesheet" type="text/css" th:href="@{/style.css}">
+</head>
+<body>
+	<div th:text="reenroll" class="title"></div>
+	<form th:action="@{/bulk/enrollUser}" th:object="${user}" method="post">
+		<table border="1">
+			<tr>
+				<th class="wd5">ユーザ名</th>
+				<td class="wd30">
+					<input type="text" th:field="*{name}" class="text1"/>
+					<span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="err"></span>
+				</td>
+			</tr>
+			<tr>
+				<th>ロール</th>
+				<td>
+					<input type="radio" th:field="*{roll}" value="管理者">管理者　
+					<input type="radio" th:field="*{roll}" value="一般ユーザ" checked>一般ユーザ
+				</td>
+			</tr>
+<!--			<tr>-->
+<!--				<th>スキル</th>-->
+<!--				<td>-->
+<!--					<input type="checkbox" th:field="*{skills}" value="Java" />Java　-->
+<!--					<input type="checkbox" th:field="*{skills}" value="JavaScript" />JavaScript-->
+<!--					<input type="checkbox" th:field="*{skills}" value="SQL" />SQL　-->
+<!--					<input type="checkbox" th:field="*{skills}" value="HTML/CSS" />HTML/CSS　-->
+<!--				</td>-->
+<!--			</tr>-->
+			<tr>
+				<th>スキル</th>
+				<td>
+					<select th:field="*{skills}" multiple class="select1">
+						<option value="Java">Java</option>
+						<option value="JavaScript">JavaScript</option>
+						<option value="SQL">SQL</option>
+						<option value="HTML/CSS">HTML/CSS</option>
+					</select>
+				</td>
+			</tr>
+			<tr>
+				<th>保有資格</th>
+				<td>
+					<select th:field="*{qualifications}"  multiple class="select1" size="3">
+						<option value="ITパスポート">ITパスポート</option>
+						<option value="基本情報技術者">基本情報技術者</option>
+						<option value="応用情報技術者">応用情報技術者</option>
+					</select>
+				</td>
+			</tr>
+		</table>
+		<input type="hidden" th:field="*{id}">
+		<input type="submit" value="更新" class="submit"/>
+	</form>
+	<p><a th:href="@{/bulk/manage}">一括管理へ戻る</a></p>
+	<hr>
+	<p><a th:href="@{/top}">トップへ戻る</a></p>
+</body>
+</html>

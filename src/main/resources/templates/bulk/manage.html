@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title th:text="top"></title>
+	<link rel="stylesheet" type="text/css" th:href="@{/style.css}">
+</head>
+<body>
+	<div th:text="ユーザ管理" class="title"></div>
+<!--	<form th:action="@{/search}" method="GET">-->
+<!--		<p>タイトル検索<input type="text" name="keyword" th:value="${keyword}">-->
+<!--		<input type="submit" value="検索" class="submit-button">-->
+<!--		</p>-->
+<!--	</form>-->
+	
+	<table border="1">
+		<tr>
+			<th>ID</th>
+			<th>名前</th>
+			<th>ロール</th>
+			<th>スキル</th>
+			<th>保有資格</th>
+<!--			<th>登録日</th>-->
+<!--			<th>更新日</th>-->
+			<th>更新</th>
+			<th>削除</th>
+		</tr>
+		<tr th:each="user : ${users}">
+			<td th:text="${user.id}" class="right"></td>
+			<td th:text="${user.name}" class="center"></td>
+			<td th:text="${user.roll}" class="center"></td>
+			<td th:text="${user.skills}" class="center"></td>
+			<td th:text="${user.qualifications}" class="left"></td>
+<!--			<td th:text="${#dates.format(user.createDate,'yyyy-MM-dd')}" class="center"></td>-->
+<!--			<td th:text="${#dates.format(user.updateDate,'yyyy-MM-dd')}" class="center"></td>-->
+			<td><a th:href="@{/bulk/reenroll/{x}(x=${user.id})}" class="center">更新</a></td>
+			<td><a th:href="@{/bulk/expel/{x}(x=${user.id})}" class="center">削除</a></td>
+		</tr>
+	</table>
+	
+	<p>
+		<a th:href="@{/bulk/enroll}">ユーザ登録</a> 
+	</p>
+	<p>
+		<a th:href="@{/reenrollAll}">ユーザ一括更新</a>
+	</p>
+	<p>
+		<a th:href="@{/expelAll}">ユーザ一括削除</a>
+	</p>
+	<p>
+		<a th:href="@{/expelAll2}">ユーザ一括削除2</a>
+	</p>
+	
+	<hr>
+	<p>
+		<a th:href="@{/bulk/sampledata}">サンプルデータ登録</a> 
+	</p>
+	
+	<hr>
+	<p><a th:href="@{/top}">トップへ戻る</a></p>
+	
+</body>
+</html>

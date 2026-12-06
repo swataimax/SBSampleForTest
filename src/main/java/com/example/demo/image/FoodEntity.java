@@ -17,7 +17,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import lombok.Data;
 
 @Entity
-@Table(name = "food")  // 「diary」がこのエンティティで扱うテーブル名
+@Table(name = "food")
 @Data
 public class FoodEntity {
 	@Id

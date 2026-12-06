@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<link rel="stylesheet" type="text/css" th:href="@{/style.css}">
+	<title th:text="削除確認"></title>
+</head>
+<body>
+	<div th:text="削除確認" class="title"></div>
+	<div th:object="${user}">
+		<p>
+			次のデータを削除してよろしいですか？
+		</p>
+		<table border="1">
+			<tr>
+				<th>ID</th>
+				<td th:text="*{id}"></td>
+			</tr>
+			<tr>
+				<th>ユーザ名</th>
+				<td th:text="*{name}"></td>
+			</tr>
+			<tr>
+				<th>ロール</th>
+				<td th:text="*{roll}"></td>
+			</tr>
+			<tr>
+				<th>スキル</th>
+				<td th:text="*{skills}"></td>
+			</tr>
+			<tr>
+				<th>保有資格</th>
+				<td th:text="*{qualifications}"></td>
+			</tr>
+		</table>
+		<form th:action="@{/bulk/expelUser}" method="post">
+			<input type="hidden" th:field="*{id}" />
+			<input type="submit" value="削除" />
+		</form>
+	</div>
+	<p><a th:href="@{/bulk/manage}">一括管理へ戻る</a></p>
+	<hr>
+	<p><a th:href="@{/top}">トップへ戻る</a></p>
+</body>
+</html>
+
