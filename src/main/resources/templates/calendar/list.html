@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title th:text="top"></title>
+	<link rel="stylesheet" type="text/css" th:href="@{/style.css}">
+</head>
+<body>
+	<div th:text="カレンダートップ" class="title"></div>
+		
+	<!--2026/06/18-->
+	<p>パターン4</p>
+	<p><a th:href="@{/dishList}">dishListへ</a></p>
+	<p><a th:href="@{/kondateList}">kondateListへ</a></p>
+	
+	<p><a th:href="@{/calendar/calendar}">カレンダー表示へ</a></p>
+		
+	
+	<hr>
+	<p><a th:href="@{/top}">トップへ戻る</a></p>
+	
+</body>
+</html>

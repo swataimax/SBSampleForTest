@@ -40,28 +40,29 @@
 			<input type="checkbox" th:field="*{type}" value="要保存" />要保存
 		</p>
 		<!--2026/06/20追加-->
-		<p>
-			タイプ２
-			<span th:each="t:${types}">
+<!--		<p>-->
+<!--			タイプ２-->
+<!--			<span th:each="t:${types}">-->
 <!--				<input type="checkbox" th:field="*{type2}" th:text="${t}" th:value="${t}" />-->
-			</span>
+<!--			</span>-->
 <!--			<input type="checkbox" th:field="*{type2}" value="メモ" />メモ-->
 <!--			<input type="checkbox" th:field="*{type2}" value="記録" />記録-->
 <!--			<input type="checkbox" th:field="*{type2}" value="temp" />temp-->
 <!--			<input type="checkbox" th:field="*{type2}" value="要保存" />要保存-->
-		</p>
-		<p>
-			ファイル
+<!--		</p>-->
+<!--		<p>-->
+<!--			ファイル-->
 <!--			<input type="file" name="file" accept="image/*" required disabled/>-->
-			<input type="file" name="file" accept="image/*" disabled />
-			<input type="file" name="file" accept="image/*" required readonly/>
-			<!-- requiredにしているのでファイル選択が必須 -->
-			<!-- https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Attributes/accept -->
-			<!-- accept 属性は、選択されたファイルの種別を検証するものではありません。 -->
-		</p>
+<!--			<input type="file" name="file" accept="image/*" disabled />-->
+<!--			<input type="file" name="file" accept="image/*" required readonly/>-->
+<!--			 requiredにしているのでファイル選択が必須 -->
+<!--			 https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Attributes/accept -->
+<!--			 accept 属性は、選択されたファイルの種別を検証するものではありません。 -->
+<!--		</p>-->
 		
 		<input type="submit" value="送信" />
 	</form>
+	<p><a th:href="@{/list}">listへ戻る</a></p>
 	<p><a th:href="@{/top}">トップへ戻る</a></p>
 </body>
 </html>

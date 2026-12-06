@@ -40,25 +40,26 @@
 			<input type="checkbox" th:field="*{type}" value="要保存" />要保存
 		</p>
 		<!--2026/06/20追加-->
-		<p>
-			タイプ２
+<!--		<p>-->
+<!--			タイプ２-->
 <!--			<input type="checkbox" th:field="*{type2}" value="メモ" />メモ-->
 <!--			<input type="checkbox" th:field="*{type2}" value="記録" />記録-->
 <!--			<input type="checkbox" th:field="*{type2}" value="temp" />temp-->
 <!--			<input type="checkbox" th:field="*{type2}" value="要保存" />要保存-->
-		</p>
-		<p>
-			ファイル
-			<input type="file" name="file" required />
-			<!-- requiredにしているのでファイル選択が必須 -->
-			<br>
-			<img th:src="@{'/img/' + *{filename}}" class="img">
-		</p>
+<!--		</p>-->
+<!--		<p>-->
+<!--			ファイル-->
+<!--			<input type="file" name="file" required />-->
+<!--			 requiredにしているのでファイル選択が必須 -->
+<!--			<br>-->
+<!--			<img th:src="@{'/img/' + *{filename}}" class="img">-->
+<!--		</p>-->
 		
 		<input type="hidden" th:field="*{id}">
 		<input type="submit" value="送信">
 	</form>
 	
+	<p><a th:href="@{/list}">listへ戻る</a></p>
 	<p><a th:href="@{/top}">トップへ戻る</a></p>
 	
 </body>

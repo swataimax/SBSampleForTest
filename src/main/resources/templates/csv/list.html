@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title th:text="top"></title>
+	<link rel="stylesheet" type="text/css" th:href="@{/style.css}">
+</head>
+<body>
+	<div th:text="CSV" class="title"></div>
+	
+	<p>
+		<a th:href="@{/download1}">CSVダウンロード1</a>
+		：「download_yyyymmdd-hhmmss.csv」の名前でダウンロード<br>
+	</p>
+	
+	<p>
+		<a th:href="@{/upload1}">CSVアップロード1</a>
+		：ファイル名「download_20261206-133825.csv」のファイルをアップロード
+	</p>
+	
+	<p>
+		<form th:action="@{/upload2}" method="post" enctype="multipart/form-data">
+			CSVアップロード2 ：
+			<br>
+			<label>ファイルを選択：</label>
+			<input type="file" name="file" accept="text/csv" required>
+			<input type="submit" value="CSVアップロード2" class="submit">
+		</form>
+	</p>
+	
+	<p><a th:href="@{/csv/write}">登録</a></p>
+	<table border="1">
+		<tr>
+			<th>ID</th>
+			<th>日付</th>
+			<th>タイトル</th>
+			<th>メモ</th>
+			<th>カテゴリー</th>
+			<th>タイプ</th>
+			<th>詳細</th>
+			<th>更新</th>
+			<th>削除</th>
+		</tr>
+		<tr th:each="e:${list}">
+			<td th:text="${e.id}"></td>
+			<td th:text="${e.date}"></td>
+			<td th:text="${e.title}"></td>
+			<td th:text="${e.memo}"></td>
+			<td th:text="${e.category}"></td>
+			<td th:text="${e.type}"></td>
+			<td><a th:href="@{/csv/detail/{x}(x=${e.id})}">表示</a></td>
+			<td><a th:href="@{/csv/update/{x}(x=${e.id})}">更新</td>
+			<td><a th:href="@{/csv/delete/{x}(x=${e.id})}">削除</a></td>
+		</tr>
+	</table>
+	
+<!--	<form th:action="@{/upload1}" method="post" enctype="multipart/form-data">-->
+<!--		<label>ファイルを選択：</label>-->
+<!--		<input type="file" name="file" />-->
+<!--		<input type="submit" value="CSVダウンロード" class="submit"/>-->
+<!--	</form>-->
+	
+	
+	
+<!--	<form th:action="@{/download2}" method="post" enctype="multipart/form-data">-->
+<!--		<label>ファイルを選択：</label>-->
+<!--		<input type="file" name="file" />-->
+<!--		<input type="submit" value="CSVダウンロード" class="submit"/>-->
+<!--	</form>-->
+	
+<!--	<form th:action="@{/download2}" th:object="${form}" method="post" enctype="multipart/form-data">-->
+<!--		<label>ダウンロードするフォルダを選択：</label>-->
+<!--		<input type="file" th:field="*{filename}" />-->
+<!--		<input type="submit" value="フォルダ選択" class="submit"/>-->
+<!--	</form>-->
+
+<!--	<form th:action="@{/download}" method="GET">-->
+<!--		<div th:object="${form}"></div>-->
+<!--		<input type="hidden" th:field="*{id}">-->
+<!--		<input type="hidden" th:field="*{date}">-->
+<!--		<input type="hidden" th:field="*{title}">-->
+<!--		<input type="hidden" th:field="*{memo}">-->
+<!--		<input type="hidden" th:field="*{category}">-->
+<!--		<input type="hidden" th:field="*{type}">-->
+<!--		<input type="submit" value="ダウンロード">-->
+<!--	</form>-->
+	
+	<p><a th:href="@{/csv/list}">CSVトップへ戻る</a></p>
+	
+	<hr>
+	<p><a th:href="@{/top}">トップへ戻る</a></p>
+	
+</body>
+</html>

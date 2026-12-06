@@ -25,6 +25,9 @@
 				<th>ID</th>
 				<th>日付</th>
 				<th>タイトル</th>
+				<th>メモ</th>
+				<th>カテゴリー</th>
+				<th>タイプ</th>
 				<th>詳細</th>
 				<th>更新</th>
 				<th>削除</th>
@@ -35,12 +38,11 @@
 				<td th:text="${e.id}"></td>
 				<td th:text="${e.date}"></td>
 				<td th:text="${e.title}"></td>
+				<td th:text="${e.memo}"></td>
+				<td th:text="${e.category}"></td>
+				<td th:text="${e.type}"></td>
 				<td><a th:href="@{/detail/{x}(x=${e.id})}">表示</a></td>
-				<td>
-					<a th:href="@{/update/{x}(x=${e.id})}">更新</a>
-					<a th:href="@{/update2/{x}(x=${e.id})}">更新2</a>
-					<a th:href="@{/update3/{x}(x=${e.id})}">更新3</a>
-				</td>
+				<td><a th:href="@{/update/{x}(x=${e.id})}">更新</a></td>
 				<td><a th:href="@{/delete/{x}(x=${e.id})}">削除</a></td>
 			</tr>
 		</tbody>

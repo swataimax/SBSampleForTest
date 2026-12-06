@@ -1,6 +1,7 @@
 package com.example.demo;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -43,13 +44,19 @@ public class DiaryEntity {
     private String category;	// カテゴリ
     
     @Column
-    private String[] type;		// タイプ
+    private List<String> type;		// タイプ
+//  private String[] type;		// タイプ
     
-    // 2026/06/17追加
-    @Column
-    private Integer[] ids;		// 別テーブルのIDの配列
-    
-    @Column
-    private String filename; // filename
+    DiaryEntity(LocalDate date, String title, String memo, String category, List<String> type) {
+    		this.date = date;
+    		this.title = title;
+    		this.memo = memo;
+    		this.category = category;
+    		this.type = type;
+    }
+
+	public DiaryEntity() {
+		
+	}
     
 }

@@ -7,55 +7,37 @@
 </head>
 <body>
 	<div th:text="top" class="title"></div>
-	<form th:action="@{/search}" method="GET">
-<!--	<p>タイトル検索<input type="text" name="keyword">-->
-		<!--↓2026/10/25 検索欄の初期値追加 -->
-<!--	<p>タイトル検索<input type="text" th:field="${keyword}">-->
-		<!-- ↑これではうまくいかず -->
-		<p>タイトル検索<input type="text" name="keyword" th:value="${keyword}">
-		<!-- ↑これでうまくいった -->
-		<input type="submit" value="検索">
-		</p>
-	</form>
 	
-	<!-- レコード取得件数が0件のときは、テーブルごと表示しない -->
-	<table th:if="${list.size() > 0}">
-		<tr>
-			<th>ID</th>
-			<th>日付</th>
-			<th>タイトル</th>
-			<th>詳細</th>
-			<th>更新</th>
-			<th>削除</th>
-		</tr>
-		<tr th:each="e:${list}">
-			<td th:text="${e.id}"></td>
-			<td th:text="${e.date}"></td>
-			<td th:text="${e.title}"></td>
-			<td><a th:href="@{/detail/{x}(x=${e.id})}">表示</a></td>
-			<td>
-				<a th:href="@{/update/{x}(x=${e.id})}">更新</a>
-				<a th:href="@{/update2/{x}(x=${e.id})}">更新2</a>
-				<a th:href="@{/update3/{x}(x=${e.id})}">更新3</a>
-			</td>
-			<td><a th:href="@{/delete/{x}(x=${e.id})}">削除</a></td>
-		</tr>
-	</table>
-	
+	<hr>
+	<p>パターン1：</p>
 	<p><a th:href="@{/write}">登録</a></p>
 	<p><a th:href="@{/list}">一覧表示</a></p>
+	<p><a th:href="@{/sampledata}">サンプルデータ登録</a></p>
 	
-	<!--画像-->
-	<p><a th:href="@{/write1}">登録1</a></p>
-	<p><a th:href="@{/write2}">登録2</a></p>
-	<p><a th:href="@{/write3}">登録3</a></p>
-	
-	
+	<hr>
+	<p>パターン2：画像</p>
 	<p><a th:href="@{/image/list}">画像トップ</a></p>
 	
+	<hr>
+	<!--2026/06/20-->
+	<p>パターン3：親子関係</p>
+	<p><a th:href="@{/teamList}">teamListへ</a></p>
 	
+	<hr>
 	<!--2026/06/16-->
-	<p><a th:href="@{/paging}">ページング</a></p>
+	<p>パターン4：カレンダー</p>
+	<p><a th:href="@{/calendar/list}">カレンダートップ</a></p>
+	
+	<hr>
+	<!--2026/06/16-->
+	<p>パターン5：CSVアップロード・ダウンロード</p>
+	<p><a th:href="@{/csv/list}">CSVアップロード・ダウンロードトップ</a></p>
+	
+	<hr>
+	<!--2026/06/16-->
+	<p>追加機能：additional features</p>
+	<p><a th:href="@{/paging1}">ページング1</a></p>
+	<p><a th:href="@{/paging2}">ページング2</a></p>
 	
 	<!--2026/10/24-->
 	<p><a th:href="@{/sort}">ソート（並び替え）</a></p>
@@ -67,8 +49,6 @@
 	<p><a th:href="@{/bulkdelete}">一括削除</a></p>
 	
 	
-	<!--2026/06/16-->
-	<p><a th:href="@{/csv}">CSVアップロード・ダウンロード</a></p>
 	
 <!--	<form th:action="@{/download2}" method="post" enctype="multipart/form-data">-->
 <!--		<label>ダウンロードするフォルダを選択：</label>-->
@@ -89,30 +69,13 @@
 	
 	<hr>
 	
-	<!--2026/06/16-->
-	<p><a th:href="@{/calendar}">カレンダー表示</a></p>
-	
-	<hr>
-	
-	<!--2026/06/18-->
-	<p>パターン4</p>
-	<p><a th:href="@{/dishList}">dishListへ</a></p>
-	<p><a th:href="@{/kondateList}">kondateListへ</a></p>
-	
-	<hr>
-	
-	<!--2026/06/20-->
-	<p>パターン3</p>
-	<p><a th:href="@{/teamList}">teamListへ</a></p>
-	
-	<hr>
+	<p>
+		テスト：
+	</p>
 	
 	<!--206/06/21-->
-	<p><a th:href="@{/delivery/1/2}">値の受け渡し</a></p>
-	<p><button type="button" th:onclick="location.href='/delivery/1/2'">値の受け渡し</button></p>
-	<p><input type="button" th:onclick="location.href='/delivery/1/2'" value="値の受け渡し"></p>
+	<p><a th:href="@{/delivery0}">値の受け渡し</a></p>
 	
-	<hr>
 	
 	<hr>
 	<p><a th:href="@{/top}">トップへ戻る</a></p>
