@@ -83,8 +83,8 @@ public class ImageController {
 			String filename = file.getOriginalFilename();
 			
 			// 画像コピー
-			String dstPath = "C:\\pleiades\\workspace\\SBSampleForTest\\src\\main\\resources\\static\\img\\" + filename;
-//			String dstPath = "src\\main\\resources\\static\\img\\" + filename;
+//			String dstPath = "C:\\pleiades\\workspace\\SBSampleForTest\\src\\main\\resources\\static\\img\\" + filename;
+			String dstPath = "src\\main\\resources\\static\\img\\" + filename;
 			System.out.println(dstPath);
 			try (BufferedInputStream bis = new BufferedInputStream(file.getInputStream());
 					BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(dstPath));) {
