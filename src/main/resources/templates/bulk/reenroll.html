@@ -12,7 +12,7 @@
 			<tr>
 				<th class="wd5">ユーザ名</th>
 				<td class="wd30">
-					<input type="text" th:field="*{name}" class="text1"/>
+					<input type="text" th:field="*{name}" class="text1">
 					<span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="err"></span>
 				</td>
 			</tr>
@@ -23,15 +23,15 @@
 					<input type="radio" th:field="*{roll}" value="一般ユーザ" checked>一般ユーザ
 				</td>
 			</tr>
-<!--			<tr>-->
-<!--				<th>スキル</th>-->
-<!--				<td>-->
-<!--					<input type="checkbox" th:field="*{skills}" value="Java" />Java　-->
-<!--					<input type="checkbox" th:field="*{skills}" value="JavaScript" />JavaScript-->
-<!--					<input type="checkbox" th:field="*{skills}" value="SQL" />SQL　-->
-<!--					<input type="checkbox" th:field="*{skills}" value="HTML/CSS" />HTML/CSS　-->
-<!--				</td>-->
-<!--			</tr>-->
+			<tr>
+				<th>所属部署</th>
+				<td>
+					<input type="radio" th:field="*{department}" value="管理部">管理部　
+					<input type="radio" th:field="*{department}" value="経理部">経理部　
+					<input type="radio" th:field="*{department}" value="企画部">企画部　
+					<input type="radio" th:field="*{department}" value="営業部">営業部　
+				</td>
+			</tr>
 			<tr>
 				<th>スキル</th>
 				<td>
@@ -55,7 +55,7 @@
 			</tr>
 		</table>
 		<input type="hidden" th:field="*{id}">
-		<input type="submit" value="更新" class="submit"/>
+		<input type="submit" value="更新" class="submit">
 	</form>
 	<p><a th:href="@{/bulk/manage}">一括管理へ戻る</a></p>
 	<hr>

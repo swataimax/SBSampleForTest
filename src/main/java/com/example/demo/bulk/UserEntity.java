@@ -32,6 +32,10 @@ public class UserEntity {
 	@Size(max = 20)
 	private String roll;
 	
+	@Column(length = 20, nullable = true)
+	@Size(max = 20)
+	private String department;
+	
 	@Column(nullable = true)
 	List<String> skills;
 	

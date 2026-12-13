@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class UserController {
@@ -34,6 +35,7 @@ public class UserController {
 		
 		String[] userNames = {"管理者", "山田太郎", "佐藤花子", "田中次郎", "鈴木三郎"};
 		String[] userRolls = {"管理者", "一般ユーザ", "一般ユーザ", "一般ユーザ", "一般ユーザ"};
+		String[] departments = {"管理部", "管理部", "経理部", "企画部", "企画部"};
 		List<List<String>> userSkills = List.of(
 				List.of("Java", "JavaScript", "SQL", "HTML/CSS"),
 				List.of("Java"),
@@ -55,6 +57,7 @@ public class UserController {
 			UserEntity user = new UserEntity();
 			user.setName(userNames[i]);
 			user.setRoll(userRolls[i]);
+			user.setDepartment(departments[i]);
 			user.setSkills(userSkills.get(i));
 			user.setQualifications(userQualifications.get(i));
 			System.out.println(user);
@@ -123,6 +126,109 @@ public class UserController {
 		return "redirect:/bulk/manage";
 	}
 	
+	@GetMapping("/bulk/reenrollAll")
+	public String reenrollAll(Model model) {
+		System.out.println("/bulk/reenrollAll");
+		List<UserEntity> users = userRepository.findAll();
+		System.out.println(users);
+		UsersForm usersForm = new UsersForm();
+		usersForm.setUsers(users);
+		System.out.println(usersForm);
+		model.addAttribute("usersForm", usersForm);
+		return "bulk/reenrollAll";
+	}
 	
+	@PostMapping("/bulk/reenrollAllUsers")
+	@Transactional(readOnly = false)
+	public String reenrollAllUsers(
+			@ModelAttribute UsersForm usersForm,
+			Model model) {
+		System.out.println("/reenrollAllUsers");
+		System.out.println(usersForm);
+		List<UserEntity> users = usersForm.getUsers();
+		for (UserEntity user : users) {
+			System.out.println(user);
+			userRepository.saveAndFlush(user);
+		}
+		return "redirect:/bulk/manage";
+	}
+	
+	@GetMapping("/bulk/expelAll")
+	public String expelAll(Model model) {
+		System.out.println("/bulk/expelAll");
+		List<UserEntity> users = userRepository.findAll();
+		System.out.println(users);
+		UsersForm usersForm = new UsersForm();
+		usersForm.setUsers(users);
+		System.out.println(usersForm);
+		model.addAttribute("usersForm", usersForm);
+		return "bulk/expelAll";
+	}
+	
+	@PostMapping("/bulk/expelAllUsers")
+	@Transactional(readOnly = false)
+	public String expelAllUsers(
+			@RequestParam(required=false) List<Integer> deleteIds,
+			Model model) {
+		System.out.println("/expelAllUsers");
+		System.out.println("deleteIds=" + deleteIds);
+		if (deleteIds != null) {
+			for (Integer id : deleteIds) {
+				userRepository.deleteById(id);
+			}
+		}
+		return "redirect:/bulk/manage";
+	}
+	
+	@GetMapping("/bulk/manageAll")
+	public String manageAll(Model model) {
+		System.out.println("/bulk/manageAll");
+		
+		// 既存ユーザ
+		List<UserEntity> users = userRepository.findAll();
+		System.out.println(users);
+		
+		// 新規登録ユーザ追加
+		int newUsersNum = 3;
+		for (int i = 0; i < newUsersNum; i++) {
+			UserEntity newUser = new UserEntity();
+			newUser.setRoll("一般ユーザ");
+			users.add(newUser);
+		}
+		UsersForm usersForm = new UsersForm();
+		usersForm.setUsers(users);
+		System.out.println(usersForm);
+		model.addAttribute("usersForm", usersForm);
+		return "bulk/manageAll";
+	}
+	
+	@PostMapping("/bulk/manageAllUsers")
+	@Transactional(readOnly = false)
+	public String manageAllUsers(
+			@ModelAttribute UsersForm usersForm,
+			@RequestParam(required=false) List<Integer> deleteIds,
+			Model model) {
+		System.out.println("/manageAllUsers");
+		System.out.println(usersForm);
+		List<UserEntity> users = usersForm.getUsers();
+		for (UserEntity user : users) {
+			System.out.println(user);
+			if (user.getId() != null) {		// 既存ユーザ
+				userRepository.saveAndFlush(user);
+			} else {						// 新規登録ユーザ
+				if (user.getName().trim().length() > 0) {
+					userRepository.saveAndFlush(user);
+				}
+			}
+		}
+		// 削除
+		System.out.println("deleteIds=" + deleteIds);
+		if (deleteIds != null) {
+			for (Integer id : deleteIds) {
+				userRepository.deleteById(id);
+			}
+		}
+		return "redirect:/bulk/manage";
+	}
 	
 }

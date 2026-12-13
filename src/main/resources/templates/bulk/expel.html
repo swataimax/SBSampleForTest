@@ -25,6 +25,10 @@
 				<td th:text="*{roll}"></td>
 			</tr>
 			<tr>
+				<th>所属部署</th>
+				<td th:text="*{department}"></td>
+			</tr>
+			<tr>
 				<th>スキル</th>
 				<td th:text="*{skills}"></td>
 			</tr>
@@ -34,8 +38,8 @@
 			</tr>
 		</table>
 		<form th:action="@{/bulk/expelUser}" method="post">
-			<input type="hidden" th:field="*{id}" />
-			<input type="submit" value="削除" />
+			<input type="hidden" th:field="*{id}">
+			<input type="submit" value="削除">
 		</form>
 	</div>
 	<p><a th:href="@{/bulk/manage}">一括管理へ戻る</a></p>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title th:text="登録"></title>
+	<link rel="stylesheet" type="text/css" th:href="@{/style.css}">
+</head>
+<body>
+	<div th:text="expelAll" class="title"></div>
+	<form th:action="@{/bulk/expelAllUsers}" th:object="${usersForm}" method="post">
+		<table border="1">
+			<tr>
+				<th>ID</th>
+				<th class="wd5">名前</th>
+				<th>ロール</th>
+				<th>所属部署</th>
+				<th>スキル</th>
+				<th>保有資格</th>
+				<th>削除</th>
+			</tr>
+			<tr th:each="user, stat : *{users}">
+				<td class="right">
+					<label th:text="${user.id}"></label>
+				</td>
+				<td>
+					<label th:text="${user.name}">
+				</td>
+				<td>
+					<label th:text="${user.roll}">
+				</td>
+				<td>
+					<label th:text="${user.department}">
+				</td>
+				<td>
+					<label th:text="${user.skills}">
+				</td>
+				<td>
+					<label th:text="${user.qualifications}">
+				</td>
+				<td>
+					<input type="checkbox" th:name="deleteIds" th:value="${user.id}">
+				</td>
+			</tr>
+		</table>
+		<input type="submit" value="一括削除" class="submit">
+	</form>
+	<p><a th:href="@{/bulk/manage}">一括管理へ戻る</a></p>
+	<hr>
+	<p><a th:href="@{/top}">トップへ戻る</a></p>
+</body>
+</html>

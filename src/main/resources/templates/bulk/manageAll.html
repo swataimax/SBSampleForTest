@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title th:text="登録"></title>
+	<link rel="stylesheet" type="text/css" th:href="@{/style.css}">
+</head>
+<body>
+	<div th:text="manageAll" class="title"></div>
+	<form th:action="@{/bulk/manageAllUsers}" th:object="${usersForm}" method="post">
+		<table border="1">
+			<tr>
+				<th>ID</th>
+				<th class="wd5">名前</th>
+				<th>ロール</th>
+				<th>所属部署</th>
+				<th>スキル</th>
+				<th>保有資格</th>
+				<th>削除</th>
+			</tr>
+			<tr th:each="user, stat : *{users}">
+				<td class="right">
+					<label th:text="${user.id}"></label>
+					<input type="hidden" th:field="*{users[__${stat.index}__].id}">
+				</td>
+				<td>
+					<input type="text" th:field="*{users[__${stat.index}__].name}">
+				</td>
+				<td>
+					<input type="radio" th:field="*{users[__${stat.index}__].roll}" value="管理者">管理者　
+					<input type="radio" th:field="*{users[__${stat.index}__].roll}" value="一般ユーザ">一般ユーザ
+				</td>
+				<td>
+					<input type="radio" th:field="*{users[__${stat.index}__].department}" value="管理部">管理部　
+					<input type="radio" th:field="*{users[__${stat.index}__].department}" value="経理部">経理部　
+					<input type="radio" th:field="*{users[__${stat.index}__].department}" value="企画部">企画部　
+					<input type="radio" th:field="*{users[__${stat.index}__].department}" value="営業部">営業部　
+				</td>
+				<td>
+					<input type="checkbox" th:field="*{users[__${stat.index}__].skills}" value="Java">Java　
+					<input type="checkbox" th:field="*{users[__${stat.index}__].skills}" value="JavaScript">JavaScript
+					<input type="checkbox" th:field="*{users[__${stat.index}__].skills}" value="SQL">SQL　
+					<input type="checkbox" th:field="*{users[__${stat.index}__].skills}" value="HTML/CSS">HTML/CSS　
+				</td>
+				<td>
+					<select th:field="*{users[__${stat.index}__].qualifications}"  multiple class="select1" size="3">
+						<option value="ITパスポート">ITパスポート</option>
+						<option value="基本情報技術者">基本情報技術者</option>
+						<option value="応用情報技術者">応用情報技術者</option>
+					</select>
+				</td>
+				<td th:if="${user.id} != null">
+					<input type="checkbox" th:name="deleteIds" th:value="${user.id}">
+				</td>
+			</tr>
+		</table>
+		<input type="submit" value="一括更新" class="submit">
+	</form>
+	<p><a th:href="@{/bulk/manage}">一括管理へ戻る</a></p>
+	<hr>
+	<p><a th:href="@{/top}">トップへ戻る</a></p>
+</body>
+</html>
