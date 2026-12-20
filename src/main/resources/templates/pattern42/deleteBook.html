@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<link rel="stylesheet" type="text/css" th:href="@{/style.css}" />
+	<title>ReadingApp</title>
+</head>
+<body>
+	<h2 class="center">書籍削除確認</h2>
+	
+	<div th:object="${book}" class="div1">
+		<p>次のデータを削除してよろしいですか？</p>
+		
+		<table>
+			<tr>
+				<th>
+					ID
+				</th>
+				<td>
+					<span th:text="*{id}"></span>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					ジャンル
+				</th>
+				<td>
+					<span th:text="*{genre}"></span>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					書籍名
+				</th>
+				<td>
+					<span th:text="*{name}"></span>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					URL
+				</th>
+				<td>
+					<span th:text="*{url}"></span><br />
+				</td>
+			</tr>
+			
+		</table>
+		
+<!--		ID：<span th:text="*{id}"></span><br />-->
+<!--		ジャンル：<span th:text="*{genre}"></span><br />-->
+<!--		書籍名：<span th:text="*{name}"></span><br />-->
+<!--		URL：<span th:text="*{url}"></span><br />-->
+		
+		<p>
+			<form th:action="@{/deleteBookTable}" method="post">
+				<input type="hidden" th:field="*{id}" />
+				<input type="submit" value="削除実行" />
+			</form>
+		</p>
+	</div>
+	
+	<hr>
+	<p>
+		<a th:href="@{/indexBook}">書籍トップ</a> 
+	</p>
+	<p>
+		<a th:href="@{/indexPlan}">トップ</a> 
+	</p>
+	<p>
+		<a th:href="@{/indexPlanCalendar/0000/00}">カレンダー表示</a>
+	</p>
+	<hr>
+
+</body>
+</html>
+
+<!--12/18pm-->

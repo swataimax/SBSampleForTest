@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<link rel="stylesheet" type="text/css" th:href="@{/style.css}" />
+	<title>ReadingApp</title>
+</head>
+<body>
+	<h2 class="center">読書計画カレンダー</h2>
+	
+	<hr>
+	
+	<div class="div1">
+		<span class="span1">
+			<a th:href="@{/indexPlanCalendar/{yyyy}/{mm}(yyyy=${yyyyPrev},mm=${mmPrev})}">&lt; <span th:text="${mPrev}"></span>月</a>
+			　
+			<span th:text="${m}"></span>月
+			　
+			<a th:href="@{/indexPlanCalendar/{yyyy}/{mm}(yyyy=${yyyyNext},mm=${mmNext})}"><span th:text="${mNext}"></span>月 &gt;</a>
+		</span>
+		<table class="calendar">
+			<tr>
+				<th>日</th>
+				<th>月</th>
+				<th>火</th>
+				<th>水</th>
+				<th>木</th>
+				<th>金</th>
+				<th>土</th>
+			</tr>
+			<tr th:each="row : ${mat}">
+				<td th:each="cell : ${row}" class="cell">
+	<!--				<div th:text="${cell.calendarString}" class="calendarString"></div>-->
+					<div class="calendarString">
+						<a th:if="${cell.hasPlan}" th:href="@{/updatePlan/{x}(x=${cell.planId})}" th:text="${cell.calendarString}"></a>
+						<a th:unless="${cell.hasPlan}" th:href="@{/insertPlan/{x}(x=${cell.dateString})}" th:text="${cell.calendarString}"></a>
+	<!--					<span th:unless="${cell.hasPlan}" th:text="${cell.calendarString}"></span>-->
+					</div>
+					<div class="books">
+						<div th:each="book : ${cell.books}" th:text="${book.name}" class="bookname"></div>
+					</div>
+				</td>
+		</table>
+	</div>
+	
+	<hr>
+	<p class="left">
+		<a th:href="@{/indexPlan}" class="right">トップ</a>
+	</p>
+	
+	<p>
+		<a th:href="@{/insertPlan}">読書計画登録</a> 
+	</p>
+	<p>
+		<a th:href="@{/insertBook}">書籍登録</a> 
+	</p>
+	
+	<hr>
+	<p>
+		<a th:href="@{/indexBook}">書籍トップ</a> 
+	</p>
+	
+	<hr>
+	<p>
+		<a th:href="@{/test}">test</a> 
+	</p>
+	<p>
+		<a th:href="@{/test2}">test2</a> 
+	</p>
+
+
+</body>
+</html>
+
+<!--12/24am, 12/24pm-->

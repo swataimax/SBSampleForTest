@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<link rel="stylesheet" type="text/css" th:href="@{/style.css}" />
+	<title>ReadingApp</title>
+</head>
+<body>
+	<h2 class="center">書籍更新</h2>
+	
+	<div class="div1">
+	<form th:action="@{/updateBookTable}" th:object="${book}" method="post">
+		<table class="noborder">
+			<tr>
+				<th>
+					ジャンル
+				</th>
+				<td>
+					<select th:field="*{genre}">
+						<option value="小説">小説</option>
+						<option value="学習書">学習書</option>
+						<option value="ビジネス書">ビジネス書</option>
+						<option value="漫画">漫画</option>
+					</select>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					書籍名
+				</th>
+				<td>
+					<input type="text" th:field="*{name}" />
+				</td>
+			</tr>
+			<tr>
+				<th>
+					URL
+				</th>
+				<td>
+					<input type="text" th:field="*{url}" />
+				</td>
+			</tr>
+			<tr>
+				<th>
+				</th>
+				<td>
+					<input type="submit" value="保存" />
+					
+				</td>
+			</tr>
+		</table>
+		<input th:if="*{id != null}" type="hidden" th:field="*{id}" class="submit"/>
+		
+<!--		<p>-->
+<!--			ジャンル-->
+<!--			<br />-->
+<!--			<input type="text" th:field="*{genre}" />-->
+<!--			<select th:field="*{genre}">-->
+<!--				<option value="小説">小説</option>-->
+<!--				<option value="学習書">学習書</option>-->
+<!--				<option value="ビジネス書">ビジネス書</option>-->
+<!--			</select>-->
+<!--			<span th:if="${#fields.hasErrors('date')}" th:errors="*{date}" class="err"></span>-->
+<!--		</p>-->
+<!--		<p>-->
+<!--			書籍名-->
+<!--			<br />-->
+<!--			<input type="text" th:field="*{name}" />-->
+<!--			<span th:if="${#fields.hasErrors('memo')}" th:errors="*{memo}" class="err"></span>-->
+<!--		</p>-->
+<!--		<p>-->
+<!--			URL-->
+<!--			<br />-->
+<!--			<input type="text" th:field="*{url}" />-->
+<!--			<span th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="err"></span>-->
+<!--		</p>-->
+<!--		<p>-->
+<!--			<input type="submit" value="保存" />-->
+<!--			<input th:if="*{id != null}" type="hidden" th:field="*{id}" />-->
+<!--		</p>-->
+		
+	</form>
+	</div>
+	
+	<hr>
+	<p>
+		<a th:href="@{/indexPlan}">トップ</a> 
+	</p>
+	<p>
+		<a th:href="@{/indexPlanCalendar/0000/00}">カレンダー表示</a>
+	</p>
+	<p>
+		<a th:href="@{/indexBook}">書籍トップ</a> 
+	</p>
+	
+</body>
+</html>
+
+<!--12/18pm-->

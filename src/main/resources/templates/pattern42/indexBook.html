@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<link rel="stylesheet" type="text/css" th:href="@{/style.css}" />
+	<title>ReadingApp</title>
+</head>
+<body>
+	<h2 class="center">書籍一覧</h2>
+	
+	<div class="div1">
+		<table th:if="${books.size() > 0}" border="1">
+			<tr>
+				<th>ID</th>
+				<th>ジャンル</th>
+				<th>書籍名</th>
+				<th>URL</th>
+				<th>更新</th>
+				<th>削除</th>
+			</tr>
+			<tr th:each="book : ${books}">
+				<td th:text="${book.id}"></td>
+				<td th:text="${book.genre}"></td>
+				<td th:text="${book.name}"></td>
+				<td th:text="${book.url}"></td>
+	<!--			<td><a th:href="@{/data/{x}(x=${plan.id})}">表示</a></td>-->
+				<td><a th:href="@{/updateBook/{x}(x=${book.id})}">更新</a></td>
+				<td><a th:href="@{/deleteBook/{x}(x=${book.id})}">削除</a></td>
+			</tr>
+		</table>
+	</div>
+	
+	<p>
+		<a th:href="@{/insertBook}">書籍登録</a> 
+	</p>
+	
+	<hr>
+	<p>
+		<a th:href="@{/insertPlan}">読書計画登録</a> 
+	</p>
+	<p>
+		<a th:href="@{/indexPlan}">トップ</a> 
+	</p>
+	<p>
+		<a th:href="@{/indexPlanCalendar/0000/00}">カレンダー表示</a>
+	</p>
+
+</body>
+</html>
+
+<!--12/18am-->

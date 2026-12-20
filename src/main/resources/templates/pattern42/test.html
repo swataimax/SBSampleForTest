@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<link rel="stylesheet" type="text/css" th:href="@{/style.css}" />
+	<title>test</title>
+</head>
+<body>
+	<h3>test</h3>
+	
+	<a th:href="@{/indexPlan}" class="right">トップ</a>
+	<span class="right">
+		<a th:href="@{/}" class="right">トップ</a>
+	</span>
+<!--	<p class="right">-->
+<!--		<a th:href="@{/}" class="right">トップ</a>-->
+<!--	</p>-->
+<!--	<div class="right">-->
+<!--		<a th:href="@{/}" class="right">トップ</a>-->
+<!--	</div>-->
+
+	
+<!--	<hr>-->
+<!--	<div class="margin5pct">-->
+<!--		<p>-->
+<!--			<a th:href="@{/}">トップ</a> -->
+<!--		</p>-->
+	
+<!--		<hr>-->
+		
+<!--		<table class="calendar">-->
+<!--			<tr th:each="row : ${mat}">-->
+<!--				<td th:each="cell : ${row}" class="cell">-->
+<!--					<span th:text="${cell}"></span>-->
+<!--				</td>-->
+<!--		</table>-->
+<!--	</div>-->
+	
+	<hr>
+	
+	<p class="center">&lt; 前月　当月　翌月 &gt;</p>
+	
+	<p>
+	<!--		<a th:href="@{/indexPlanCalendar/2025/11}">カレンダー表示</a> -->
+	<!--		<a th:href="@{/indexPlanCalendar/2026/01}">カレンダー表示</a> -->
+			<a th:href="@{/indexPlanCalendar/0000/00}">カレンダー表示</a> 
+	</p>
+	
+	
+	<div class="div1">
+	<p class="left">カレンダー</p>
+<!--	<p class="center">&lt; 前月　当月　翌月 &gt;</p>-->
+	<p class="center">
+		&lt; <span th:text="${mPrev}"></span>月
+		　
+		<span th:text="${m}"></span>月
+		　
+		<span th:text="${mNext}"></span>月 &gt;</p>
+	<table class="calendar">
+		<tr>
+			<th>日</th>
+			<th>月</th>
+			<th>火</th>
+			<th>水</th>
+			<th>木</th>
+			<th>金</th>
+			<th>土</th>
+		</tr>
+		<tr th:each="row : ${mat}">
+			<td th:each="cell : ${row}" class="cell">
+<!--				<div th:text="${cell.dateString}"></div>-->
+<!--				<div th:text="${cell.calendarString}" class="calendarString"></div>-->
+				<div class="calendarString">
+					<a th:if="${cell.hasPlan}" th:href="@{/updatePlan/{x}(x=${cell.planId})}" th:text="${cell.calendarString}"></a>
+					<a th:unless="${cell.hasPlan}" th:href="@{/insertPlan/{x}(x=${cell.dateString})}" th:text="${cell.calendarString}"></a>
+<!--					<span th:unless="${cell.hasPlan}" th:text="${cell.calendarString}"></span>-->
+				</div>
+				<div class="books">
+					<div th:each="book : ${cell.books}" th:text="${book.name}" class="bookname"></div>
+				</div>
+			</td>
+	</table>
+	</div>
+	
+<!--	<hr>-->
+<!--	<table class="calendar">-->
+<!--		<tr th:each="row : ${planMat}">-->
+<!--			<td th:each="plan : ${row}" class="top">-->
+<!--				<table class="noborder">-->
+<!--					<tr>-->
+<!--						<td>-->
+<!--							<span th:text="${plan.dateString}" class="top"></span><br />-->
+<!--						</td>-->
+<!--					</tr>-->
+<!--					<tr>-->
+<!--						<td>-->
+<!--							<div th:each="book : ${plan.books}" th:value="${book.id}" th:text="${book.name}"></div>-->
+<!--						</td>-->
+<!--					</tr>-->
+<!--				</table>-->
+<!--				<span th:text="${cell.id}" class="center top"></span><br />-->
+<!--				<span th:text="${cell.dateString}" class="top"></span><br />-->
+<!--			</td>-->
+<!--	</table>-->
+	
+	
+
+</body>
+</html>
+
+<!--12/17am-->

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<link rel="stylesheet" type="text/css" th:href="@{/style.css}" />
+	<title>ReadingApp</title>
+</head>
+<body>
+	<h2 class="center">読書計画削除確認</h2>
+	
+	<div th:object="${plan}" class="div1">
+		<p>次のデータを削除してよろしいですか？</p>
+		
+		<table>
+			<tr>
+				<th>
+					ID
+				</th>
+				<td>
+					<span th:text="*{id}"></span>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					日付
+				</th>
+				<td>
+					<span th:text="*{dateString}"></span>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					メモ
+				</th>
+				<td>
+					<span th:text="*{memo}"></span>
+				</td>
+			</tr>
+			<tr>
+				<th>
+					書籍
+				</th>
+				<td>
+					<div th:each="book : ${plan.books}" th:value="${book.id}" th:text="${book.name}"></div>
+				</td>
+			</tr>
+		</table>
+		
+<!--		ID：<span th:text="*{id}"></span><br />-->
+<!--		日付：<span th:text="*{dateString}"></span><br />-->
+<!--		メモ：<span th:text="*{memo}"></span><br />-->
+<!--		書籍：<span th:text="*{bookIds}"></span><br />-->
+<!--		書籍：-->
+<!--			<span th:text="*{bookIds}"></span><br />-->
+<!--			<div th:each="book : ${plan.books}" th:value="${book.id}" th:text="${book.name}"></div>-->
+		
+		<p>
+			<form th:action="@{/deletePlanTable}" method="post">
+				<input type="hidden" th:field="*{id}" />
+				<input type="hidden" th:field="*{dateString}" />
+				<input type="submit" value="削除実行" />
+			</form>
+		</p>
+	</div>
+	
+	<hr>
+	<p>
+		<a th:href="@{/insertPlan}">読書計画登録</a> 
+	</p>
+	<p>
+		<a th:href="@{/insertBook}">書籍登録</a> 
+	</p>
+	
+	<hr>
+	<p>
+		<a th:href="@{/indexBook}">書籍トップ</a> 
+	</p>
+	<p>
+		<a th:href="@{/indexPlan}">トップ</a> 
+	</p>
+	<p>
+		<a th:href="@{/indexPlanCalendar/0000/00}">カレンダー表示</a>
+	</p>
+
+	<hr>
+
+</body>
+</html>
+
+<!--12/18pm-->

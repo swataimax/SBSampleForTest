@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<link rel="stylesheet" type="text/css" th:href="@{/style.css}" />
+	<title>ReadingApp</title>
+</head>
+<body>
+	
+	<h2 class="center">読書計画アプリ</h2>
+	
+	<hr>
+	<p>
+		<a th:href="@{/insertPlan}">読書計画登録</a>
+	</p>
+	<p>
+		<a th:href="@{/indexPlanCalendar/0000/00}">カレンダー表示</a> 
+	</p>
+	<p>
+		<a th:href="@{/insertBook}">書籍登録</a> 
+	</p>
+	<p>
+	</p>
+	<p>
+		<a th:href="@{/indexBook}">書籍トップ</a> 
+	</p>
+	
+	<hr>
+	<h2 class="center">読書計画一覧</h2>
+	
+	<div class="div1">
+		<p>
+			<a th:href="@{/indexPlanCalendar/0000/00}">カレンダー表示</a> 
+		</p>
+		
+		<table border="1">
+			<tr>
+				<th>ID</th>
+				<th>日付</th>
+				<th>書籍</th>
+				<th>メモ</th>
+				<th>更新</th>
+				<th>削除</th>
+			</tr>
+			<tr th:each="plan : ${plans}">
+				<td th:text="${plan.id}"></td>
+				<td th:text="${plan.dateString}"></td>
+	<!--			<td th:text="${plan.bookIds}"></td>-->
+				<td class="wd15 left">
+<!--					<div th:each="book : ${plan.books}" th:value="${book.id}" th:text="${book.name}"></div>-->
+					<span th:each="book : ${plan.books}" th:value="${book.id}" th:text="${book.name + '　'}"></span>
+				</td>
+				<td th:text="${plan.memo}" class="wd15 left"></td>
+	<!--			<td><a th:href="@{/data/{x}(x=${plan.id})}">表示</a></td>-->
+				<td><a th:href="@{/updatePlan/{x}(x=${plan.id})}">更新</a></td>
+				<td><a th:href="@{/deletePlan/{x}(x=${plan.id})}">削除</a></td>
+			</tr>
+		</table>
+	</div>
+	
+	<hr>
+	<p>
+		<a th:href="@{/test}">test</a> 
+	</p>
+	<p>
+		<a th:href="@{/test2}">test2</a> 
+	</p>
+	
+	<hr>
+	<p><a th:href="@{/top}">トップへ戻る</a></p>
+	
+</body>
+</html>
+
+<!--12/17am-->
